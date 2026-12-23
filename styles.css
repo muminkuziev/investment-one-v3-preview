@@ -650,6 +650,9 @@ tr.row-active td { background: var(--emerald-soft); }
   .subnav-links { flex-direction: column; align-items: stretch; width: 100%; }
   .brand-sub, .cmd-trigger span { display: none; }
   .mobile-map-picker { display: block; }
+  .lux-hero { flex-direction: column; align-items: stretch; justify-content: flex-start; min-height: auto; }
+  .lux-hero-content { padding: 36px 0 18px; }
+  .hero-caption-bar { position: relative; bottom: auto; padding-bottom: 22px; }
 }
 @media (max-width: 640px) {
   .sovereign-header { position: relative; }
