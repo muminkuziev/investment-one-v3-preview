@@ -76,19 +76,34 @@
     <!-- ZONE A — SOVEREIGN INVESTMENT LUXURY (Website, Hero & Brand Image) -->
     <!-- ================================================================== -->
     <section id="view-a-home" class="view-panel active" aria-labelledby="luxH1">
-      <div class="lux-hero">
-        <img src="./media/photo_a_luxury_tashkent.webp" alt="Modern New Tashkent financial district skyline at blue-hour dusk" class="lux-hero-media" width="1440" height="810" fetchpriority="high" />
+      <div class="lux-hero" aria-roledescription="carousel" aria-label="Real Uzbekistan Investment Landmarks">
+        <div class="hero-slides" id="heroSlides">
+          <div class="hero-slide active"><img src="./media/hero_01_tashkent_city.webp" alt="Tashkent City International Business Center and Nest One, Tashkent City, Uzbekistan" width="1440" height="810" fetchpriority="high" /></div>
+        </div>
         <div class="lux-hero-scrim" aria-hidden="true"></div>
         <div class="container">
           <div class="lux-hero-content">
             <div class="lux-eyebrow" data-i18n="a_eyebrow">O‘ZBEKISTON RESPUBLIKASI • XUSUSIY KAPITAL ORIGINATSIYASI</div>
-            <h1 id="luxH1" data-i18n="a_title">Suveren Maqsadlar va Institutsional Kapital Makoni.</h1>
+            <h1 id="luxH1" data-i18n="a_title">O‘zbekiston — xalqaro investitsiyalar va yangi biznes imkoniyatlari markazi</h1>
             <p data-i18n="a_lead">67 davlatdan 1 036 ta auditdan o‘tgan xorijiy ishlab chiqaruvchi, bank, investitsiya fondi va logistika operatorlarini O‘zbekistonning 14 sanoat hududi bilan bog‘lovchi yagona xalqaro ekotizim.</p>
             <div class="lux-cta-row">
               <button type="button" class="btn btn-lux-primary" data-goto="b-atlas" data-i18n="a_cta_b">14 Hududni Ko‘rish →</button>
               <button type="button" class="btn btn-lux-ghost" data-goto="c-terminal" data-i18n="a_cta_c">1 036 Terminalni Ochish [⌘K]</button>
             </div>
             <div class="lux-legal-line" data-i18n="a_legal">MUSTAQIL XUSUSIY MASLAHAT SANDBOXI • RASMIY DAVLAT VAKOLATI EMAS • MAKS. TAYYORLIK 90/100 (ROZILIK EMAS)</div>
+          </div>
+        </div>
+        <div class="hero-caption-bar">
+          <div class="container hero-caption-inner">
+            <div class="hero-location-pill" aria-live="polite">
+              <span class="hero-loc-tag" id="heroLocTag">MOLIYA VA BIZNES MARKAZI</span>
+              <span class="hero-loc-obj" id="heroLocObj">Tashkent City Xalqaro Ishbilarmonlik Markazi va Nest One</span>
+              <span class="hero-loc-meta" id="heroLocMeta">Toshkent shahri • Real Photo (CC BY-SA 4.0)</span>
+            </div>
+            <div class="hero-slide-controls">
+              <div class="hero-dots" id="heroDots" role="tablist" aria-label="Select Uzbekistan landmark slide"></div>
+              <button type="button" class="hero-pause-btn" id="heroPauseBtn" aria-pressed="false">Pause</button>
+            </div>
           </div>
         </div>
       </div>
@@ -137,7 +152,7 @@
           <div class="eco-grid">
             <article class="eco-card">
               <div class="eco-media-wrap">
-                <img src="./media/photo_b_growth_industrial.webp" alt="Modern green industrial solar and manufacturing complex in Uzbekistan" loading="lazy" width="720" height="405" />
+                <img src="./media/reg_03_samarqand.webp" alt="Samarkand International Airport New Terminal, Samarkand Region, Uzbekistan" loading="lazy" width="720" height="405" />
                 <span class="eco-tag" style="background:#004d40;color:#fff;" data-i18n="ec1_tag">ZONA B • O‘SISH ATLASI</span>
               </div>
               <div class="eco-body">
@@ -150,7 +165,7 @@
             </article>
             <article class="eco-card">
               <div class="eco-media-wrap">
-                <img src="./media/photo_shared_factory.webp" alt="Modern precision OEM manufacturing hall in Uzbekistan" loading="lazy" width="720" height="405" />
+                <img src="./media/reg_05_navoiy.webp" alt="Navoiy Thermal Power Station and Industrial Zone, Navoiy Region, Uzbekistan" loading="lazy" width="720" height="405" />
                 <span class="eco-tag" style="background:#0b3b8c;color:#fff;" data-i18n="ec2_tag">ZONA B • INVESTOR &amp; QK KABINETI</span>
               </div>
               <div class="eco-body">
@@ -163,7 +178,7 @@
             </article>
             <article class="eco-card">
               <div class="eco-media-wrap">
-                <img src="./media/photo_c_intelligence_dryport.webp" alt="Aerial twilight view of modern Uzbekistan multimodal rail dry-port terminal" loading="lazy" width="720" height="405" />
+                <img src="./media/hero_06_tashkent_city_night.webp" alt="Tashkent City Evening Business District, Tashkent, Uzbekistan" loading="lazy" width="720" height="405" />
                 <span class="eco-tag" style="background:#f59e0b;color:#080b10;" data-i18n="ec3_tag">ZONA C • KAPITAL INTELLEKTI</span>
               </div>
               <div class="eco-body">
@@ -408,7 +423,7 @@
         <!-- C1: 1,036 INVESTOR SCREENING TERMINAL -->
         <section id="view-c-terminal" class="view-panel" aria-labelledby="termH2">
           <div class="terminal-banner">
-            <img src="./media/photo_c_intelligence_dryport.webp" alt="Aerial twilight view of Uzbekistan multimodal rail freight terminal" loading="lazy" width="1312" height="220" />
+            <img src="./media/hero_03_jizzax_afrosiyob.webp" alt="Afrosiyob high-speed rail logistics corridor in Jizzakh Region, Uzbekistan" loading="lazy" width="1312" height="220" />
             <div class="terminal-banner-inner">
               <div>
                 <div class="mono" style="font-size:11px; color:var(--cyan); font-weight:700;" data-i18n="c_term_k">ZONA C // INSTITUTSIONAL FDI SKRINER // 1 036 AUDIT QILINGAN TASHKILOT</div>

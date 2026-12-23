@@ -10,7 +10,7 @@
       z_a: "Suveren Brend", z_b: "Hududlar & O‘sish", z_c: "Terminal & CRM",
       hdr_search: "Qidiruv", hdr_dark: "Tungi", hdr_light: "Kunduzgi", hdr_zonec_dark: "Terminal (Tungi)", hdr_install: "O‘rnatish", hdr_menu: "Menyu",
       a_eyebrow: "O‘ZBEKISTON RESPUBLIKASI • XUSUSIY KAPITAL ORIGINATSIYASI",
-      a_title: "Suveren Maqsadlar va Institutsional Kapital Makoni.",
+      a_title: "O‘zbekiston — xalqaro investitsiyalar va yangi biznes imkoniyatlari markazi",
       a_lead: "67 davlatdan 1 036 ta auditdan o‘tgan xorijiy ishlab chiqaruvchi, bank, investitsiya fondi va logistika operatorlarini O‘zbekistonning 14 sanoat hududi bilan bog‘lovchi yagona xalqaro ekotizim.",
       a_cta_b: "14 Hududni Ko‘rish →", a_cta_c: "1 036 Terminalni Ochish [⌘K]",
       a_legal: "MUSTAQIL XUSUSIY MASLAHAT SANDBOXI • RASMIY DAVLAT VAKOLATI EMAS • MAKS. TAYYORLIK 90/100 (ROZILIK EMAS)",
@@ -88,7 +88,7 @@
       z_a: "Суверенный бренд", z_b: "Регионы и Рост", z_c: "Терминал и CRM",
       hdr_search: "Поиск", hdr_dark: "Тёмная", hdr_light: "Светлая", hdr_zonec_dark: "Терминал (Тёмная)", hdr_install: "Установить", hdr_menu: "Меню",
       a_eyebrow: "РЕСПУБЛИКА УЗБЕКИСТАН • ЧАСТНАЯ ОРИГИНАЦИЯ КАПИТАЛА",
-      a_title: "Пространство Суверенных Амбиций и Капитала.",
+      a_title: "Узбекистан — центр международных инвестиций и новых бизнес-возможностей",
       a_lead: "Единая международная экосистема, соединяющая 1 036 проверенных мировых производителей, банков, фондов и логистических операторов из 67 стран с 14 промышленными регионами Узбекистана.",
       a_cta_b: "Изучить 14 регионов →", a_cta_c: "Открыть Терминал 1 036 [⌘K]",
       a_legal: "НЕЗАВИСИМАЯ ЧАСТНАЯ SANDBOX-ПЛАТФОРМА • НЕ ГОСМАНДАТ • МАКС. ГОТОВНОСТЬ 90/100 (НЕ СОГЛАСИЕ)",
@@ -166,7 +166,7 @@
       z_a: "Sovereign Brand", z_b: "Growth & Atlas", z_c: "Terminal & CRM",
       hdr_search: "Search", hdr_dark: "Dark", hdr_light: "Light", hdr_zonec_dark: "Terminal (Dark)", hdr_install: "Install", hdr_menu: "Menu",
       a_eyebrow: "REPUBLIC OF UZBEKISTAN • PRIVATE CAPITAL ORIGINATION",
-      a_title: "Where Sovereign Ambition Meets Institutional Capital.",
+      a_title: "Uzbekistan — A Hub for International Investment and New Business Opportunities",
       a_lead: "One unified international investment ecosystem connecting 1,036 audited global manufacturers, commercial banks, DFIs, and logistics operators across 67 jurisdictions to Uzbekistan’s 14 industrial territories.",
       a_cta_b: "Explore 14 Territories →", a_cta_c: "Launch 1,036 Terminal [⌘K]",
       a_legal: "INDEPENDENT PRIVATE ADVISORY SANDBOX • NO OFFICIAL GOVERNMENT MANDATE • MAX READINESS 90/100 (NOT CONSENT)",
@@ -295,6 +295,9 @@
     projects: [],
     analytics: null,
     mapGeo: null,
+    mediaProv: null,
+    heroIdx: 0,
+    heroPaused: false,
     selectedRegion: "Navoiy",
     selectedCountry: "Germany",
     invPage: 1,
@@ -309,6 +312,83 @@
   let activeCrmSecret = "";
   let activeModalEl = null;
   let lastFocusedEl = null;
+  let heroTimer = null;
+
+  function getRegionPhoto(regUz) {
+    const fallback = {
+      src: "./media/hero_01_tashkent_city.webp",
+      caption_uz: "Tashkent City, O‘zbekiston",
+      caption_en: "Tashkent City, Uzbekistan",
+      license: "CC BY-SA 4.0",
+    };
+    return (state.mediaProv && state.mediaProv.regions && state.mediaProv.regions[regUz]) || fallback;
+  }
+
+  function updateHeroSlideCaption() {
+    const slides = state.mediaProv?.hero_slides || [];
+    const s = slides[state.heroIdx];
+    if (!s) return;
+    const lg = state.lang;
+    const tag = lg === "ru" ? s.tag_ru : lg === "en" ? s.tag_en : s.tag_uz;
+    const obj = lg === "ru" ? s.object_ru : lg === "en" ? s.object_en : s.object_uz;
+    const reg = lg === "ru" ? s.region_ru : lg === "en" ? s.region_en : s.region_uz;
+    if ($("#heroLocTag")) $("#heroLocTag").textContent = tag;
+    if ($("#heroLocObj")) $("#heroLocObj").textContent = obj;
+    if ($("#heroLocMeta")) $("#heroLocMeta").textContent = `${reg} • ${s.license} • Wikimedia Commons`;
+  }
+
+  function showHeroSlide(idx) {
+    const slides = state.mediaProv?.hero_slides || [];
+    if (!slides.length) return;
+    state.heroIdx = ((idx % slides.length) + slides.length) % slides.length;
+    $$("#heroSlides .hero-slide").forEach((el, i) => el.classList.toggle("active", i === state.heroIdx));
+    $$("#heroDots .hero-dot").forEach((d, i) => {
+      d.classList.toggle("active", i === state.heroIdx);
+      d.setAttribute("aria-selected", String(i === state.heroIdx));
+    });
+    updateHeroSlideCaption();
+  }
+
+  function startHeroTimer() {
+    if (heroTimer) clearInterval(heroTimer);
+    if (state.heroPaused) return;
+    heroTimer = setInterval(() => {
+      if (state.view === "a-home" && !document.hidden) showHeroSlide(state.heroIdx + 1);
+    }, 6500);
+  }
+
+  function initHeroSlideshow() {
+    const slides = state.mediaProv?.hero_slides || [];
+    if (!slides.length) return;
+    $("#heroSlides").innerHTML = slides
+      .map((s, i) => `<div class="hero-slide ${i === 0 ? "active" : ""}"><img src="${esc(s.src)}" alt="${esc(s.object_en)}, ${esc(s.region_en)}, Uzbekistan" width="1440" height="810" ${i === 0 ? 'fetchpriority="high"' : 'loading="lazy"'} /></div>`)
+      .join("");
+    $("#heroDots").innerHTML = slides
+      .map((s, i) => `<button type="button" class="hero-dot ${i === 0 ? "active" : ""}" role="tab" aria-selected="${i === 0}" aria-label="Slide ${i + 1}: ${esc(s.object_uz)}" data-hslide="${i}"></button>`)
+      .join("");
+    $$("#heroDots [data-hslide]").forEach((b) =>
+      b.addEventListener("click", () => {
+        showHeroSlide(Number(b.getAttribute("data-hslide")));
+        startHeroTimer();
+      })
+    );
+    const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    state.heroPaused = Boolean(reduceMotion);
+    const pBtn = $("#heroPauseBtn");
+    if (pBtn) {
+      pBtn.textContent = state.heroPaused ? "Play" : "Pause";
+      pBtn.setAttribute("aria-pressed", String(state.heroPaused));
+      pBtn.addEventListener("click", () => {
+        state.heroPaused = !state.heroPaused;
+        pBtn.textContent = state.heroPaused ? "Play" : "Pause";
+        pBtn.setAttribute("aria-pressed", String(state.heroPaused));
+        if (state.heroPaused && heroTimer) clearInterval(heroTimer);
+        else startHeroTimer();
+      });
+    }
+    showHeroSlide(0);
+    startHeroTimer();
+  }
 
   const $ = (s) => document.querySelector(s);
   const $$ = (s) => Array.from(document.querySelectorAll(s));
@@ -473,6 +553,7 @@
     renderSubnav();
     syncThemeButton();
     if (state.ready) {
+      updateHeroSlideCaption();
       populateSelects(true);
       selectMapRegion(state.selectedRegion);
       renderRegionPage(state.selectedRegion);
@@ -542,11 +623,13 @@
     $$(".geo-region-path").forEach((p) => p.classList.toggle("selected", p.getAttribute("data-region") === reg.region_uz));
     const m = reg.matched_investors_summary;
     const p = reg.miit_pf177_assets;
+    const rph = getRegionPhoto(reg.region_uz);
     $("#mapHoverStatus").textContent = `${reg.region_uz}: ${m.total} ${t("dyn_entities")} (${m.confirmed_uz} UZ)`;
     $("#mapQuickCard").innerHTML = `
-      <div style="border-radius:10px; overflow:hidden; height:140px; margin-bottom:14px; position:relative;">
-        <img src="./media/photo_shared_factory.webp" alt="Modern Uzbek industrial corridor" style="width:100%; height:100%; object-fit:cover;" loading="lazy" />
+      <div style="border-radius:10px; overflow:hidden; height:172px; margin-bottom:14px; position:relative; background:#09090b;">
+        <img src="${esc(rph.src)}" alt="${esc(rph.caption_en)}" style="width:100%; height:100%; object-fit:cover;" loading="lazy" />
         <span class="badge b-blue" style="position:absolute; top:10px; left:10px; background:rgba(9,9,11,0.86); color:#d6b783;">${esc(reg.region_id)}</span>
+        <div class="reg-photo-caption"><span>${esc(state.lang === "en" ? rph.caption_en : rph.caption_uz)}</span><span style="color:#d6b783;">${esc(rph.license)}</span></div>
       </div>
       <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; flex-wrap:wrap;">
         <div>
@@ -597,14 +680,16 @@
         <td><button type="button" class="btn btn-sm" data-open-inv="${esc(x.investor_id)}">${esc(t("dyn_profile"))}</button></td>
       </tr>`).join("");
 
+    const rph = getRegionPhoto(reg.region_uz);
     $("#regionPassportWrap").innerHTML = `
       <div class="region-hero-banner">
-        <img src="./media/photo_shared_factory.webp" alt="${esc(reg.region_en)} modern industrial zone" loading="lazy" />
+        <img src="${esc(rph.src)}" alt="${esc(rph.caption_en)}" loading="lazy" />
         <div class="region-hero-inner">
           <div>
-            <div class="mono" style="font-size:11px; color:#a7f3d0; font-weight:700;">${esc(reg.region_id)} • 2026-12-23 • ${esc(p.verification_flag)}</div>
+            <div class="mono" style="font-size:11px; color:#a7f3d0; font-weight:700;">${esc(reg.region_id)} • 2026-12-23 • ${esc(p.verification_flag)} • ${esc(rph.license)}</div>
             <h3 style="margin:6px 0 4px; font-family:var(--font-serif); font-size:clamp(26px,3vw,40px); font-weight:400;">${esc(reg.region_uz)} — ${esc(reg.region_en)}</h3>
-            <p style="margin:0 0 12px; font-size:14px; color:#d1fae5;">${esc(reg.region_ru)} • ${m.total} ${esc(t("dyn_entities"))} (${m.confirmed_uz} UZ • ${m.regional_ca_cis} CIS/CA • ${m.estimated_fit} Est.)</p>
+            <p style="margin:0 0 8px; font-size:14px; color:#d1fae5;">${esc(reg.region_ru)} • ${m.total} ${esc(t("dyn_entities"))} (${m.confirmed_uz} UZ • ${m.regional_ca_cis} CIS/CA • ${m.estimated_fit} Est.)</p>
+            <div class="mono" style="font-size:11px; color:#fde68a; margin-bottom:12px;">Photo: ${esc(state.lang === "en" ? rph.caption_en : rph.caption_uz)} (${esc(rph.license)})</div>
             <button type="button" class="btn btn-lux-primary btn-sm" id="regOpenTermBtn">${m.total} → Terminal C</button>
           </div>
           ${miniSvg}
@@ -1144,19 +1229,21 @@
     syncResponsiveDrawers();
     window.addEventListener("resize", syncResponsiveDrawers);
 
-    const [invs, regs, cnts, prjs, an, mapGeo] = await Promise.all([
+    const [invs, regs, cnts, prjs, an, mapGeo, mediaProv] = await Promise.all([
       fetch("./data/public_investors.json").then((r) => r.json()),
       fetch("./data/public_regions_14.json").then((r) => r.json()),
       fetch("./data/public_countries_67.json").then((r) => r.json()),
       fetch("./data/public_projects.json").then((r) => r.json()),
       fetch("./data/public_analytics.json").then((r) => r.json()),
-      fetch("./data/uzbekistan_adm1_svg.json").then((r) => r.json())
+      fetch("./data/uzbekistan_adm1_svg.json").then((r) => r.json()),
+      fetch("./data/media_provenance.json").then((r) => r.json())
     ]);
-    state.investors = invs; state.regions = regs; state.countries = cnts; state.projects = prjs; state.analytics = an; state.mapGeo = mapGeo;
+    state.investors = invs; state.regions = regs; state.countries = cnts; state.projects = prjs; state.analytics = an; state.mapGeo = mapGeo; state.mediaProv = mediaProv;
     state.ready = true;
     $("#kpiTotal").textContent = invs.length.toLocaleString("en-US");
     $("#kpiCap").textContent = `${an.max_readiness_score || 90} / 100`;
 
+    initHeroSlideshow();
     populateSelects(false);
     renderMap();
     applyLang("uz");

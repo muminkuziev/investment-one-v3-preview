@@ -261,25 +261,83 @@ body[data-zone="B"]:not([data-theme="dark"]) .zone-meta-pill { color: #475569; }
    ========================================================================== */
 .lux-hero {
   position: relative;
-  min-height: 590px;
+  min-height: 610px;
   display: flex; align-items: center;
   background: #09090b;
   color: #f6f3ec;
   overflow: hidden;
 }
-.lux-hero-media {
-  position: absolute; inset: 0;
-  width: 100%; height: 100%; object-fit: cover; object-position: center 42%;
-  transform: scale(1.03);
-  transition: transform 0.8s var(--ease-lux);
+.hero-slides {
+  position: absolute; inset: 0; z-index: 0;
+  overflow: hidden;
 }
+.hero-slide {
+  position: absolute; inset: 0;
+  opacity: 0;
+  transition: opacity 1.4s ease-in-out;
+  will-change: opacity;
+}
+.hero-slide.active { opacity: 1; z-index: 1; }
+.hero-slide img {
+  width: 100%; height: 100%; object-fit: cover; object-position: center 45%;
+  transform: scale(1.02);
+  transition: transform 7.2s ease-out;
+}
+.hero-slide.active img { transform: scale(1.08); }
 .lux-hero-scrim {
-  position: absolute; inset: 0;
+  position: absolute; inset: 0; z-index: 2;
   background:
-    linear-gradient(90deg, rgba(9, 9, 11, 0.94) 0%, rgba(9, 9, 11, 0.74) 50%, rgba(9, 9, 11, 0.16) 100%),
-    linear-gradient(180deg, rgba(9, 9, 11, 0.2) 58%, rgba(9, 9, 11, 1) 100%);
+    linear-gradient(90deg, rgba(9, 9, 11, 0.90) 0%, rgba(9, 9, 11, 0.68) 48%, rgba(9, 9, 11, 0.22) 100%),
+    linear-gradient(180deg, rgba(9, 9, 11, 0.24) 0%, rgba(9, 9, 11, 0.14) 55%, rgba(9, 9, 11, 0.96) 100%);
 }
-.lux-hero-content { position: relative; z-index: 2; padding: 62px 0 68px; max-width: 780px; }
+.lux-hero-content { position: relative; z-index: 3; padding: 62px 0 96px; max-width: 780px; }
+.hero-caption-bar {
+  position: absolute; left: 0; right: 0; bottom: 18px; z-index: 4;
+}
+.hero-caption-inner {
+  display: flex; align-items: flex-end; justify-content: space-between;
+  flex-wrap: wrap; gap: 12px;
+}
+.hero-location-pill {
+  display: inline-flex; flex-direction: column; gap: 2px;
+  padding: 10px 15px; border-radius: 5px;
+  background: rgba(9, 9, 11, 0.84);
+  border: 1px solid rgba(214, 183, 131, 0.42);
+  backdrop-filter: blur(10px);
+  max-width: 600px;
+}
+.hero-loc-tag { font-family: var(--font-mono); font-size: 10px; font-weight: 700; letter-spacing: 0.12em; color: var(--bronze-bright); text-transform: uppercase; }
+.hero-loc-obj { font-family: var(--font-display); font-size: 13.5px; font-weight: 700; color: #f8fafc; line-height: 1.3; }
+.hero-loc-meta { font-family: var(--font-mono); font-size: 10.5px; color: #cbd5e1; }
+.hero-slide-controls {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 7px 11px; border-radius: 999px;
+  background: rgba(9, 9, 11, 0.82); border: 1px solid rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(10px);
+}
+.hero-dots { display: inline-flex; align-items: center; gap: 6px; }
+.hero-dot {
+  width: 24px; height: 24px; padding: 0; border: 0; background: transparent;
+  display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
+}
+.hero-dot::after {
+  content: ""; width: 8px; height: 8px; border-radius: 999px;
+  background: rgba(255, 255, 255, 0.38); transition: all 0.25s ease;
+}
+.hero-dot.active::after { width: 22px; background: var(--bronze-bright); }
+.hero-pause-btn {
+  border: 1px solid rgba(255, 255, 255, 0.22); background: rgba(255, 255, 255, 0.08);
+  color: #f8fafc; font-family: var(--font-mono); font-size: 10.5px; font-weight: 600;
+  padding: 4px 10px; min-height: 28px; border-radius: 999px; cursor: pointer;
+}
+.hero-pause-btn:hover { border-color: var(--bronze-bright); }
+.reg-photo-caption {
+  position: absolute; left: 10px; right: 10px; bottom: 8px; z-index: 2;
+  padding: 5px 9px; border-radius: 4px;
+  background: rgba(9, 9, 11, 0.78); color: #f8fafc;
+  font-family: var(--font-mono); font-size: 10.5px; line-height: 1.3;
+  display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+}
 .lux-eyebrow {
   display: inline-flex; align-items: center; gap: 12px;
   font-family: var(--font-mono); font-size: 11px; font-weight: 600; letter-spacing: 0.16em;

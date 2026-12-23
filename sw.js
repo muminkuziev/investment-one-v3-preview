@@ -1,4 +1,4 @@
-const CACHE_NAME = "investment-one-v3-hybrid-v2";
+const CACHE_NAME = "investment-one-v3-hybrid-v3-real-uzb";
 const ASSETS = [
   "./",
   "./index.html",
@@ -8,16 +8,19 @@ const ASSETS = [
   "./manifest.webmanifest",
   "./icons/icon-192.png",
   "./icons/icon-512.png",
-  "./media/photo_a_luxury_tashkent.webp",
-  "./media/photo_b_growth_industrial.webp",
-  "./media/photo_c_intelligence_dryport.webp",
-  "./media/photo_shared_factory.webp",
+  "./media/hero_01_tashkent_city.webp",
+  "./media/hero_02_samarkand_airport.webp",
+  "./media/hero_03_jizzax_afrosiyob.webp",
+  "./media/hero_04_navoiy_ies.webp",
+  "./media/hero_05_olmaliq_okmk.webp",
+  "./media/hero_06_tashkent_city_night.webp",
   "./data/public_investors.json",
   "./data/public_regions_14.json",
   "./data/public_countries_67.json",
   "./data/public_projects.json",
   "./data/public_analytics.json",
-  "./data/uzbekistan_adm1_svg.json"
+  "./data/uzbekistan_adm1_svg.json",
+  "./data/media_provenance.json"
 ];
 
 self.addEventListener("install", (e) => {
